@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShoppShark</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topo">
+  <a class="logo" href="#destaques" data-config="nomeLoja"></a>
+  <nav class="abas" id="abas">
+    <a href="#destaques" data-aba="destaques">Destaques</a>
+    <a href="#procurar" data-aba="procurar">Procurar</a>
+    <a href="#compras" data-aba="compras">Suas compras</a>
+    <a href="#perfil" data-aba="perfil">Perfil</a>
+  </nav>
+  <div class="topo-dir">
+    <button type="button" class="sino oculto" id="sino" aria-label="Notificações de pedidos">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      <span class="sino-n oculto" id="sino-n">0</span>
+    </button>
+    <a class="carrinho" id="carrinho" href="#compras">Carrinho: <b id="qtd">0</b></a>
+    <a href="#perfil" class="avatar" id="avatar-topo"></a>
+  </div>
+</header>
+
+<main>
+  <section class="aba" id="aba-destaques">
+    <div class="hero">
+      <h1 data-config="frase1"></h1>
+      <p id="hero-sub">Veja os projetos em destaque.</p>
+    </div>
+    <h2 class="titulo">Projetos em destaque</h2>
+    <div class="grade" id="grade-destaques"></div>
+  </section>
+
+  <section class="aba oculto" id="aba-procurar">
+    <form class="busca" id="form-busca">
+      <input type="search" id="busca" placeholder="Pesquise por chaveiro, anime, dragão..." aria-label="Pesquisar projetos">
+      <button class="btn" type="submit">Pesquisar</button>
+    </form>
+    <div class="chips filtros" id="filtros"></div>
+    <p class="contagem" id="contagem"></p>
+    <div class="grade" id="grade-procurar"></div>
+  </section>
+
+  <section class="aba oculto" id="aba-compras">
+    <h2 class="titulo">Suas compras</h2>
+    <div id="lista-compras"></div>
+    <div class="total-caixa oculto" id="total-caixa">
+      <p>Total: <b id="total-valor">R$ 0,00</b></p>
+      <button class="btn" id="enviar-pedido" type="button">Enviar pedido</button>
+    </div>
+    <p class="msg" id="msg-compras" role="status"></p>
+
+    <h2 class="titulo espaco">Pedidos enviados</h2>
+    <div id="lista-enviados"></div>
+    <p class="msg" id="msg-enviados" role="status"></p>
+  </section>
+
+  <section class="aba oculto" id="aba-notificacoes">
+    <h2 class="titulo">Notificações de pedidos</h2>
+    <div class="linha-btn esquerda"><button class="btn-sec" id="marcar-lidas" type="button">Marcar todas como lidas</button></div>
+    <div id="lista-notif"></div>
+    <p class="msg" id="msg-notif" role="status"></p>
+  </section>
+
+  <section class="aba oculto" id="aba-perfil">
+    <div class="perfil-caixa">
+      <div class="avatar grande" id="avatar-perfil"></div>
+      <h2 id="perfil-nome"></h2>
+      <p id="perfil-email" class="dica"></p>
+      <h3>Seus gostos</h3>
+      <div class="chips" id="perfil-gostos"></div>
+      <p class="dica" id="perfil-msg"></p>
+      <div class="linha-btn">
+        <button class="btn" id="salvar-gostos" type="button">Salvar gostos</button>
+        <button class="btn-sec" id="sair" type="button">Sair da conta</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="banners">
+    <div class="banner" data-config="frase1"></div>
+    <div class="banner" data-config="frase2"></div>
+    <div class="banner" data-config="frase3"></div>
+  </div>
+  <div class="contato">
+    <span>Telefone: <span data-config="telefone"></span></span>
+    <span>E-mail: <span data-config="email"></span></span>
+  </div>
+</footer>
+
+<dialog id="modal-item" class="modal">
+  <form id="form-item" novalidate>
+    <h3 id="modal-nome"></h3>
+    <label for="item-qtd">Quantidade</label>
+    <input type="number" id="item-qtd" min="1" max="99" value="1">
+    <label for="item-cor">Cor</label>
+    <select id="item-cor"></select>
+    <div id="item-obs-area" class="oculto">
+      <label for="item-obs">Descreva a cor e como quer que seja pintado</label>
+      <textarea id="item-obs" rows="4" maxlength="300"></textarea>
+    </div>
+    <p class="erro" id="erro-item"></p>
+    <div class="linha-btn">
+      <button class="btn" type="submit">Adicionar ao carrinho</button>
+      <button class="btn-sec" type="button" id="cancelar-item">Cancelar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/produtos.js"></script>
+<script src="js/loja.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShoppShark</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pagina-login">
+<main class="login-caixa">
+  <h1 class="logo" data-config="nomeLoja"></h1>
+
+  <div class="passos" id="passos"><span class="on"></span><span></span><span></span></div>
+
+  <form id="passo1" class="passo" novalidate>
+    <h2>Entre na sua conta</h2>
+    <label for="email">E-mail</label>
+    <input type="email" id="email" autocomplete="email">
+    <label for="senha">Senha</label>
+    <input type="password" id="senha" autocomplete="current-password">
+    <p class="erro" id="erro1"></p>
+    <button type="submit" class="btn">Continuar</button>
+  </form>
+
+  <form id="passo2" class="passo oculto" novalidate>
+    <h2>Como devemos te chamar?</h2>
+    <label for="nome">Nome</label>
+    <input type="text" id="nome" maxlength="40" autocomplete="name">
+    <p class="erro" id="erro2"></p>
+    <button type="submit" class="btn">Continuar</button>
+  </form>
+
+  <form id="passo3" class="passo oculto" novalidate>
+    <h2>Do que você gosta?</h2>
+    <p class="dica">Escolha pelo menos um. Usamos isso para organizar os destaques.</p>
+    <div class="chips" id="gostos"></div>
+    <p class="erro" id="erro3"></p>
+    <button type="submit" class="btn">Entrar na loja</button>
+  </form>
+</main>
+<script src="js/config.js"></script>
+<script src="js/produtos.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
